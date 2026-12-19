@@ -1,6 +1,6 @@
 {
   "name": "@ponydev/dsh-workbench",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "DSH Web 插件：个人工作台——独立账号（飞书 Device Flow / GitHub PAT），以本人身份只读采集 Lark/GitHub 增量消息与 PR 动态",
   "keywords": [
     "dsh",
@@ -38,7 +38,7 @@
     "./client": "./lib/client.js"
   },
   "engines": {
-    "dsh": ">=0.2.1-rc.2 <0.3.0",
+    "dsh": ">=0.2.0-rc.2 <0.4.0-0",
     "node": ">=22.5"
   },
   "scripts": {

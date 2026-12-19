@@ -15,7 +15,7 @@ DSH Web 插件：个人工作台——以 **Pony 本人身份**接入 Lark / 飞
 - 路由前缀 `/workbench`（写操作要求 `x-dsh-workbench-client: 1`）
 - 状态目录 `$DSH_HOME/workbench`（`config.json` / `accounts.json` / `state.json` / `workbench.log`，fallback 时 `secrets.json`）
 - i18n NS `dsh-workbench`
-- `engines.dsh` `>=0.2.1-rc.2 <0.3.0`；`node >=22.5`
+- `engines.dsh` `>=0.2.0-rc.2 <0.4.0-0`；`node >=22.5`
 - 凭据 key 前缀 `dsh-workbench/<accountId>/<field>`；账号 id `acc_<12hex>`；`config.json` 当前 `version: 2`
 
 ## 1. 目录与职责
@@ -140,7 +140,7 @@ for f in scripts/*.mjs; do node --check "$f"; done   # 门禁脚本自身语法
 - 版本号语义化；`0.x` 阶段 minor 提升可含行为变化，但必须在 CHANGELOG 写清楚；
 - 当前 `0.2.0`：账号与独立授权（账号模型 + 凭据桥 + 飞书 Device Flow + GitHub PAT + 原生 HTTP 客户端 + 设置页账号区 + config v1→v2 迁移）；仍无出站动作；
 - 每个版本必须更新 `CHANGELOG.md`，标题格式 `## <semver> — <YYYY-MM-DD>`（也接受 `-` 分隔与 `(unreleased)`）；GitHub Release 正文由 `scripts/release-notes.mjs` 从当前版本条目抽取，缺失 / 为空时非 0 退出，发布失败；
-- 只声明 `engines.dsh`（`>=0.2.1-rc.2 <0.3.0`），不撒 `@deepseek-ai/dsh-*` peerDependencies；宿主大版本升级前先核对 `docs/DESIGN.md` §2 的槽位与协议；
+- 只声明 `engines.dsh`（`>=0.2.0-rc.2 <0.4.0-0`），不撒 `@deepseek-ai/dsh-*` peerDependencies；宿主大版本升级前先核对 `docs/DESIGN.md` §2 的槽位与协议；
 - 发布内容以 `package.json` 的 `files` 为准（`lib` / `locale` / patch / `docs/*.md` / README / CHANGELOG / LICENSE / AGENTS）；`docs/accounts-auth.md` 会随 `docs/*.md` 发布，改它的同时同步 README 口径。
 
 ## 8. 提交规范

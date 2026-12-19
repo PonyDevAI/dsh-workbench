@@ -2,6 +2,13 @@
 
 格式：每个版本一个 `## <semver> — <YYYY-MM-DD>` 标题；GitHub Release 正文由 `scripts/release-notes.mjs` 从当前版本条目自动抽取，不手写。分类固定用：新增 / 变更 / 修复 / 移除 / 安全 / 测试 / 已知限制（无内容的分类省略）。
 
+## 0.2.1 — 2026-12-19
+
+### 修复
+- **DSH 0.3 兼容**：自挂 HTTP 路由改为 `register({ auth: 'required' })` 声明式鉴权。0.3 起 `connection.admit()` 会访问 `connection.authentication` 子服务，未注入该服务的 fiber 调用会抛 `cannot get property "connection.authentication" without inject`，导致前缀路由全部 400（前端表现为「加载失败」/空数据）。
+- handler 内的 `admit()` 保留为 0.2.x 兜底：仅在命中该注入错误时回落到声明式鉴权；管理面其它错误仍由 API 层转 500，行为不变。
+- `engines.dsh` 放宽为 `>=0.2.0-rc.2 <0.4.0-0`（在 0.3.0-rc.4 上实测路由 200/401 正常）。
+
 ## 0.2.0 — 2026-10-26
 
 v0.2.0：**账号与独立授权**——插件自己管理飞书 / GitHub 账号与凭据，运行时不再依赖 `lark-cli` / `gh`；采集仍是只读，**不发送消息、不评论、不执行 review**（出站能力留给 v0.3）。
