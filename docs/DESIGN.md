@@ -16,7 +16,7 @@
 | 路由前缀 | `/workbench`（写操作要求 `x-dsh-workbench-client: 1`） |
 | 状态目录 | `$DSH_HOME/workbench`（`config.json` / `state.json` / `workbench.log`） |
 | i18n NS | `dsh-workbench` |
-| engines | `dsh >=0.2.0-rc.2 <0.4.0-0`，`node >=22.5` |
+| engines | `dsh >=0.2.1-rc.2 <0.4.0-0`，`node >=22.5` |
 | 身份 | **全域 Pony 本人**：插件独立账号（飞书 user OAuth Device Flow / GitHub PAT），运行时直连 OpenAPI/REST，不依赖 lark-cli/gh |
 | 不启用 | bot（ClawX）、`lark-mcp`、事件订阅、公网 webhook、新端口、独立服务；v0.2.0 起也不在运行时调用 lark-cli/gh |
 | 入口 | 左栏「工作台」= `sidebar.panellist` id `workbench` order `5`（插件 0 → 工作台 5 → 自动化任务 10） |

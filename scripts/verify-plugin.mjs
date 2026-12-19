@@ -2,7 +2,7 @@
 //
 // 校验：
 //   1. package.json：name / version / type / exports 指向的文件存在；
-//      engines.dsh 含 `>=0.2.0-rc.2 <0.4.0-0`；dsh.manifestVersion === 1；dsh.bundle.patch 文件存在；
+//      engines.dsh 含 `>=0.2.1-rc.2 <0.4.0-0`；dsh.manifestVersion === 1；dsh.bundle.patch 文件存在；
 //   2. cordis.patch.yml：插件行 `id: workbench`、`name: '@ponydev/dsh-workbench'`；
 //   3. lib/index.js 存在；
 //   4. lib/client.js 存在时，ModuleLoader 注册 id 必须是完整包名（带 scope）。
@@ -77,7 +77,7 @@ ok('package.exports 指向的文件都存在', exportMissing.length === 0, expor
 
 const dsh = pkg.dsh || {}
 const enginesDsh = String((pkg.engines && pkg.engines.dsh) || '').replace(/\s+/g, ' ')
-ok("engines.dsh 含 '>=0.2.0-rc.2 <0.4.0-0'", enginesDsh.includes('>=0.2.0-rc.2 <0.4.0-0'), pkg.engines && pkg.engines.dsh)
+ok("engines.dsh 含 '>=0.2.1-rc.2 <0.4.0-0'", enginesDsh.includes('>=0.2.1-rc.2 <0.4.0-0'), pkg.engines && pkg.engines.dsh)
 eq('dsh.manifestVersion = 1', dsh.manifestVersion, 1)
 const patchRelative = dsh.bundle && dsh.bundle.patch
 ok('dsh.bundle.patch 已声明', typeof patchRelative === 'string' && patchRelative.length > 0, dsh.bundle)
